@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Invito 30° Compleanno - Gioco Nutella 🍞</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            color: #8B4513;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #654321;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .game-area {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .bread-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 0 auto 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .bread-container:hover {
+            transform: scale(1.05);
+        }
+
+        .bread {
+            width: 100%;
+            height: 100%;
+            background: #DEB887;
+            border-radius: 15px;
+            position: relative;
+            border: 3px solid #CD853F;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .bread::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: #F5DEB3;
+            border-radius: 10px;
+            opacity: 0.7;
+        }
+
+        .nutella-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #8B4513;
+            border-radius: 15px;
+            opacity: 0.9;
+            transition: all 0.5s ease;
+            cursor: grab;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .nutella-layer:active {
+            cursor: grabbing;
+        }
+
+        .nutella-layer.spreading {
+            opacity: 0.3;
+            transform: scale(0.8);
+        }
+
+        .nutella-layer.spread {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        .date-info {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .date-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bite-instruction {
+            font-size: 1.1rem;
+            color: #8B4513;
+            margin: 20px 0;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .bite-instruction.visible {
+            opacity: 1;
+        }
+
+        .bite-area {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .bite-button {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #8B4513;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            opacity: 0;
+        }
+
+        .bite-button.visible {
+            opacity: 1;
+        }
+
+        .bite-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+
+        .bite-button:active {
+            transform: translateY(0);
+        }
+
+        .final-reveal {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .final-reveal.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 5px solid white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .party-details {
+            text-align: left;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .party-details h3 {
+            color: #fecfef;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .party-details p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            animation: confetti-fall 3s linear infinite;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .reset-button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .reset-button:hover {
+            background: #654321;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .bread-container {
+                width: 250px;
+                height: 160px;
+            }
+            
+            .game-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🎂 Il Mio 30° Compleanno! 🎂</h1>
+        <p class="subtitle">Gioca con la Nutella per scoprire tutti i dettagli della festa!</p>
+        
+        <div class="game-area">
+            <div class="bread-container" id="breadContainer">
+                <div class="bread"></div>
+                <div class="nutella-layer" id="nutellaLayer">
+                    🍫 Spalma la Nutella! 🍫
+                </div>
+            </div>
+            
+            <div class="date-info" id="dateInfo">
+                <h2>📅 Quando e Dove:</h2>
+                <p><strong>Data:</strong> Venerdì 22 Agosto 2025</p>
+                <p><strong>Ora:</strong> 19:00</p>
+                <p><strong>Luogo:</strong> Terrazza 22</p>
+            </div>
+            
+            <div class="bite-instruction" id="biteInstruction">
+                Ora mordi la fetta per vedere tutto! 🦷
+            </div>
+            
+            <div class="bite-area">
+                <button class="bite-button" id="biteButton">
+                    🦷 MORDI LA FETTA! 🦷
+                </button>
+            </div>
+            
+            <div class="final-reveal" id="finalReveal">
+                <div class="photo-placeholder">
+                    🎉
+                </div>
+                <div class="party-details">
+                    <h3>🎊 Dettagli della Festa 🎊</h3>
+                    <p><strong>🎂 Chi:</strong> L'Annina compie 30 anni!</p>
+                    <p><strong>📅 Quando:</strong> Venerdì 22 Agosto 2025 alle 19:00</p>
+                    <p><strong>📍 Dove:</strong> Terrazza 22, Viale Nilde Iotti, 2, 50037 Scarperia e San Piero FI, Italia</p>
+                    <p><strong>🎵 Cosa:</strong> Cena, musica, balli e tanta allegria!</p>
+                    <p><strong>👗 Dress code:</strong> Elegante ma comodo per ballare</p>
+                    <p><strong>🎁 Regalo:</strong> La tua presenza è il regalo più bello!</p>
+                    <p><strong>📞 RSVP:</strong> Se non ci sei chiamami che festeggiamo in un altro momento</p>
+                </div>
+            </div>
+            
+            <button class="reset-button" id="resetButton" style="display: none;">
+                🔄 Ricomincia il Gioco
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let gameState = 'start';
+        let isDragging = false;
+        let startX, startY;
+
+        const nutellaLayer = document.getElementById('nutellaLayer');
+        const dateInfo = document.getElementById('dateInfo');
+        const biteInstruction = document.getElementById('biteInstruction');
+        const biteButton = document.getElementById('biteButton');
+        const finalReveal = document.getElementById('finalReveal');
+        const resetButton = document.getElementById('resetButton');
+        const breadContainer = document.getElementById('breadContainer');
+
+        // Gestione dello spalmamento della Nutella
+        nutellaLayer.addEventListener('mousedown', startSpread);
+        nutellaLayer.addEventListener('touchstart', startSpread);
+        
+        document.addEventListener('mousemove', spreading);
+        document.addEventListener('touchmove', spreading);
+        
+        document.addEventListener('mouseup', endSpread);
+        document.addEventListener('touchend', endSpread);
+
+        function startSpread(e) {
+            if (gameState !== 'start') return;
+            
+            isDragging = true;
+            const rect = nutellaLayer.getBoundingClientRect();
+            startX = (e.clientX || e.touches[0].clientX) - rect.left;
+            startY = (e.clientY || e.touches[0].clientY) - rect.top;
+            
+            nutellaLayer.classList.add('spreading');
+            e.preventDefault();
+        }
+
+        function spreading(e) {
+            if (!isDragging || gameState !== 'start') return;
+            
+            const rect = nutellaLayer.getBoundingClientRect();
+            const currentX = (e.clientX || e.touches[0].clientX) - rect.left;
+            const currentY = (e.clientY || e.touches[0].clientY) - rect.top;
+            
+            const distance = Math.sqrt(Math.pow(currentX - startX, 2) + Math.pow(currentY - startY, 2));
+            
+            if (distance > 50) {
+                nutellaLayer.classList.add('spread');
+                setTimeout(() => {
+                    dateInfo.classList.add('visible');
+                    setTimeout(() => {
+                        biteInstruction.classList.add('visible');
+                        biteButton.classList.add('visible');
+                        gameState = 'spread';
+                    }, 500);
+                }, 300);
+            }
+            
+            e.preventDefault();
+        }
+
+        function endSpread() {
+            isDragging = false;
+            if (gameState === 'start') {
+                nutellaLayer.classList.remove('spreading');
+            }
+        }
+
+        // Gestione del morso
+        biteButton.addEventListener('click', function() {
+            if (gameState !== 'spread') return;
+            
+            // Effetto morso
+            breadContainer.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                breadContainer.style.transform = 'scale(1)';
+            }, 200);
+            
+            // Mostra il reveal finale
+            setTimeout(() => {
+                finalReveal.classList.add('visible');
+                resetButton.style.display = 'inline-block';
+                createConfetti();
+                gameState = 'complete';
+            }, 500);
+        });
+
+        // Reset del gioco
+        resetButton.addEventListener('click', function() {
+            gameState = 'start';
+            nutellaLayer.classList.remove('spreading', 'spread');
+            dateInfo.classList.remove('visible');
+            biteInstruction.classList.remove('visible');
+            biteButton.classList.remove('visible');
+            finalReveal.classList.remove('visible');
+            resetButton.style.display = 'none';
+            
+            // Rimuovi tutti i coriandoli
+            document.querySelectorAll('.confetti').forEach(confetti => confetti.remove());
+        });
+
+        // Crea coriandoli
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 4000);
+                }, i * 100);
+            }
+        }
+
+        // Gestione touch per dispositivi mobili
+        document.addEventListener('touchmove', function(e) {
+            if (isDragging) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a7883231aa43fb',t:'MTc1NDQwOTg4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
